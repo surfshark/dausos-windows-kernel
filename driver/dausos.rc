@@ -1,0 +1,40 @@
+/* SPDX-License-Identifier: Apache-2.0
+ *
+ * Copyright (c) 2026 Netflow UAB (Surfshark)
+ */
+
+#include <windows.h>
+#include "dausos_version.h"
+
+VS_VERSION_INFO VERSIONINFO
+FILEVERSION     DAUSOS_VERSION_MAJOR, DAUSOS_VERSION_MINOR, DAUSOS_VERSION_PATCH, 0
+PRODUCTVERSION  DAUSOS_VERSION_MAJOR, DAUSOS_VERSION_MINOR, DAUSOS_VERSION_PATCH, 0
+FILEFLAGSMASK   VS_FFI_FILEFLAGSMASK
+#ifdef DBG
+FILEFLAGS       VS_FF_DEBUG
+#else
+FILEFLAGS       0
+#endif
+FILEOS          VOS_NT_WINDOWS32
+FILETYPE        VFT_DRV
+FILESUBTYPE     VFT2_DRV_NETWORK
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904B0"
+        BEGIN
+            VALUE "CompanyName",      "Surfshark"
+            VALUE "FileDescription",  "Dausos Tunnel Driver"
+            VALUE "FileVersion",      DAUSOS_VERSION_TEXT
+            VALUE "InternalName",     "dausos.sys"
+            VALUE "LegalCopyright",   "Copyright (c) 2026 Netflow UAB (Surfshark)"
+            VALUE "OriginalFilename", "dausos.sys"
+            VALUE "ProductName",      "Dausos Tunnel Driver"
+            VALUE "ProductVersion",   DAUSOS_VERSION_TEXT
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x409, 1200
+    END
+END

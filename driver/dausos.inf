@@ -1,0 +1,75 @@
+; SPDX-License-Identifier: Apache-2.0
+;
+; dausos.inf
+;
+; Dausos Tunnel - NDIS 6.30 virtual miniport
+;
+; Copyright (c) 2026 Netflow UAB (Surfshark)
+;
+
+[Version]
+Signature   = "$Windows NT$"
+Class       = Net
+ClassGUID   = {4D36E972-E325-11CE-BFC1-08002BE10318}
+Provider    = %Surfshark%
+CatalogFile = dausos.cat
+DriverVer   = 12/16/2026,1.1.0.0
+PnpLockDown = 1
+
+[Manufacturer]
+%Surfshark% = Models, NTamd64.10.0...17763, NTarm64.10.0...17763
+
+[Models.NTamd64.10.0...17763]
+%DeviceDesc% = Install, Dausos
+
+[Models.NTarm64.10.0...17763]
+%DeviceDesc% = Install, Dausos
+
+[Install]
+Characteristics    = 0x21 ; NCF_VIRTUAL | NCF_NOT_USER_REMOVABLE: listed, but not removable from the UI
+*IfType            = 53  ; proprietary virtual interface
+*MediaType         = 19  ; raw IP packets, no link-layer framing
+*PhysicalMediaType = 0   ; no physical medium
+EnableDhcp         = 0
+AddReg             = Registry
+CopyFiles          = Files
+
+[Install.Services]
+AddService = Dausos, 2, Service, EventLog
+
+[Registry]
+HKR, Ndi,            Service,    0, "Dausos"
+HKR, Ndi\Interfaces, UpperRange, 0, "ndis5"
+HKR, Ndi\Interfaces, LowerRange, 0, "nolower"
+
+[Service]
+DisplayName   = %ServiceName%
+ServiceType   = 1 ; kernel-mode driver
+StartType     = 3 ; started when an adapter is created
+ErrorControl  = 1 ; a start failure is logged and boot continues
+ServiceBinary = %13%\dausos.sys
+
+[EventLog]
+AddReg = EventLogRegistry
+
+[EventLogRegistry]
+HKR, , EventMessageFile, 0x00020000, "%%SystemRoot%%\System32\netevent.dll"
+HKR, , TypesSupported,   0x00010001, 7
+
+[Files]
+dausos.sys
+
+[DestinationDirs]
+Files = 13
+
+[SourceDisksNames]
+1 = %DiskName%, , , ""
+
+[SourceDisksFiles]
+dausos.sys = 1
+
+[Strings]
+Surfshark   = "Surfshark"
+DeviceDesc  = "Dausos Tunnel"
+ServiceName = "Dausos"
+DiskName    = "Dausos Tunnel Installation Disk"

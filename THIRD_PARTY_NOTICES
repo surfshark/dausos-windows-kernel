@@ -1,0 +1,14 @@
+THIRD-PARTY NOTICES for dausos-windows-kernel
+
+dausos-windows-kernel is licensed under the Apache License 2.0 (see LICENSE). Binaries built
+from it include the third-party components below. Each is listed with its
+version, license, copyright and full license text, as its license requires.
+This file is maintained by hand and checked before each release.
+
+No third-party code is included in this repository or in the dausos.sys
+binary.
+
+The driver is built with the Microsoft Windows Driver Kit and links its
+import libraries (ndis, netio, uuid, ntstrsafe, wdmsec, ksecdd). At run time
+it uses Windows components (NDIS, WSK, CNG). None of these are redistributed
+with Dausos; they are governed by the Microsoft WDK license terms.

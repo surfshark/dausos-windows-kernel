@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<!-- Copyright (c) 2026 Netflow UAB (Surfshark) -->
+<Project>
+  <Target Name="PinMinimumPlatformVersion" BeforeTargets="ClCompile;ResourceCompile">
+    <ItemGroup>
+      <ClCompile>
+        <PreprocessorDefinitions>%(PreprocessorDefinitions);_WIN32_WINNT=0x0A00;WINVER=0x0A00;NTDDI_VERSION=0x0A000006</PreprocessorDefinitions>
+      </ClCompile>
+      <ResourceCompile>
+        <PreprocessorDefinitions>%(PreprocessorDefinitions);_WIN32_WINNT=0x0A00;WINVER=0x0A00;NTDDI_VERSION=0x0A000006</PreprocessorDefinitions>
+      </ResourceCompile>
+    </ItemGroup>
+  </Target>
+</Project>

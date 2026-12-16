@@ -1,0 +1,28 @@
+name: Bug report
+description: Something does not work as documented. Not for security vulnerabilities (see SECURITY.md).
+labels: [bug]
+body:
+  - type: checkboxes
+    attributes:
+      label: Not a vulnerability
+      options:
+        - label: This is not a security vulnerability. Vulnerabilities are reported privately as described in SECURITY.md.
+          required: true
+  - type: input
+    attributes:
+      label: Version
+      description: Release or commit.
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: Platform
+      description: OS, kernel or Windows build, architecture.
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: What happened
+      description: Expected and actual behaviour, steps to reproduce, logs with secrets removed.
+    validations:
+      required: true

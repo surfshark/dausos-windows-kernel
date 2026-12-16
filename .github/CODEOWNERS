@@ -1,0 +1,13 @@
+# Maintainers are listed by personal GitHub handle, as in
+# https://github.com/surfshark/dausos/blob/main/MAINTAINERS.md;
+# the Steering Committee is the organisation team. Both are updated when a
+# role ends (GOVERNANCE.md, section 3).
+# The ruleset on main requires two approvals for every change and lets only
+# the Steering Committee merge and tag (GOVERNANCE.md, section 4).
+
+# dausos-windows-kernel Maintainers.
+*                 @ErnestasPETK @AndriusPilk
+/LICENSE          @surfshark/dausos-steering-committee
+/NOTICE           @surfshark/dausos-steering-committee
+/CONTRIBUTING.md  @surfshark/dausos-steering-committee
+/SECURITY.md      @surfshark/dausos-steering-committee
