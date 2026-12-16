@@ -57,7 +57,9 @@
     <ResourceCompile Include="dausos.rc" />
   </ItemGroup>
   <ItemGroup>
-    <Inf Include="dausos.inf" />
+    <Inf Include="dausos.inf">
+      <SpecifyDriverVerDirectiveVersion>false</SpecifyDriverVerDirectiveVersion>
+    </Inf>
   </ItemGroup>
   <ItemGroup>
     <FilesToPackage Include="$(TargetPath)" />
